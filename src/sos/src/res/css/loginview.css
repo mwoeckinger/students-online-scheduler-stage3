@@ -1,0 +1,10 @@
+.login-box {
+    -fx-min-width: 300px;
+    -fx-min-height: 400px;
+    -fx-max-width: 800px;
+    -fx-max-height: 800px;
+}
+.important-button{
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}

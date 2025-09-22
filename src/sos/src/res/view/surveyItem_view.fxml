@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<?import java.net.URL?>
+<HBox fx:controller="controller.SurveyItemController"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:id="surveyItemContainer"
+      spacing="10"
+      alignment="CENTER_LEFT"
+      styleClass="survey-item"
+      prefHeight="40"
+      maxWidth="Infinity"
+      onMouseClicked="#handleClick">
+    <stylesheets>
+        <URL value="@../css/surveyItem.css" />
+    </stylesheets>
+    <Label fx:id="titleLabel"
+           text="SWE4UE06"
+           underline="true"
+           style="-fx-font-weight: bold;" />
+
+    <!-- Spacer für dynamische Breite -->
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <!-- Optionales Info-Block -->
+    <HBox fx:id="infoBox" spacing="10" alignment="CENTER">
+        <Label fx:id="participationLabel" text="2/30 (6,66%)" />
+        <Label fx:id="endDateLabel" text="02.06.2025" />
+    </HBox>
+
+    <Label fx:id="preferredDateLabel" text="09.06.2025 17:30" />
+    <!-- Bearbeiten-Button -->
+    <HBox minHeight="50" minWidth="45" alignment="CENTER">
+        <Button fx:id="editButton"
+                text="✏️"
+                onAction="#handleEdit"
+                visible="false"
+                managed="false"
+                styleClass="important-button" />
+    </HBox>
+</HBox>

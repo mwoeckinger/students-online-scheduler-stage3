@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<StackPane prefHeight="800" prefWidth="1000" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <BorderPane>
+
+        <top>
+            <Label style="-fx-font-size: 24px; -fx-padding: 20;" text="Umfragedetails" BorderPane.alignment="CENTER" />
+        </top>
+
+        <center>
+            <VBox spacing="10">
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+
+                <!-- Titel und Beschreibung -->
+                <Label fx:id="titleLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <Label fx:id="endDateLabel" style="-fx-font-size: 12px; -fx-font-weight: bold;" />
+                <TextArea fx:id="descriptionArea" editable="false" prefHeight="100" wrapText="true" />
+                <!-- Titel und Beschreibung -->
+
+
+                <!-- Ersteller -->
+                <HBox>
+                    <Label style="-fx-font-weight: bold;" text="Ersteller: " />
+                    <Label fx:id="creatorLabel" style="-fx-font-style: italic; -fx-padding: 0 0 10 0;" />
+                </HBox>
+
+                <!-- Teilnehmerliste -->
+                <VBox spacing="0">
+                    <Label style="-fx-font-weight: bold;" text="Eingeladene Teilnehmer:" />
+                    <ListView fx:id="participantsListView" prefHeight="100" />
+                </VBox>
+
+
+                <Label style="-fx-font-weight: bold;" text="Terminoptionen (Auswählbar):" />
+                <ScrollPane fx:id="dateOptionScrollPane" fitToWidth="true" fitToHeight="true" prefHeight="200">
+                    <!-- Optionen mit Auswahl und Stimmen -->
+                    <VBox fx:id="dateOptionList" spacing="5">
+
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Aktionen -->
+                <Label fx:id="errorLabel" style="-fx-padding: 0 0 0 10;" textFill="red" visible="false" wrapText="true" />
+
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Button onAction="#handleBack" text="Zurück" styleClass="important-button"/>
+                    <Button fx:id="saveButton" onAction="#handleSaveParticipation" text="Speichern" styleClass="important-button"/>
+                </HBox>
+
+            </VBox>
+        </center>
+
+    </BorderPane>
+    <!-- Lade-Overlay -->
+    <VBox fx:id="loadingOverlay"
+          alignment="CENTER"
+          style="-fx-background-color: rgba(255,255,255,0.8);"
+          visible="false"
+          StackPane.alignment="CENTER">
+        <Label text="Lade Umfragen..." style="-fx-font-size: 16;" />
+        <ProgressIndicator minWidth="50" minHeight="50" />
+    </VBox>
+</StackPane>
+

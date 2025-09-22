@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+
+
+<StackPane xmlns="http://javafx.com/javafx"
+        xmlns:fx="http://javafx.com/fxml"
+        prefWidth="500" prefHeight="500">
+    <BorderPane >
+
+        <!-- Zurück-Button oben links -->
+        <top>
+            <HBox>
+                <padding>
+                    <Insets top="10" left="10" />
+                </padding>
+                <Button fx:id="backButton" text="← Zurück" onAction="#handleBack"
+                        style="-fx-background-color: transparent; -fx-font-size: 14px;" />
+            </HBox>
+        </top>
+
+        <!-- Formular -->
+        <center>
+            <VBox spacing="10" alignment="CENTER" maxWidth="600" >
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20" />
+                </padding>
+
+                <Label text="Registrieren" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+                <TextField fx:id="firstNameField" promptText="Vorname" />
+                <TextField fx:id="lastNameField" promptText="Nachname" />
+                <TextField fx:id="usernameField" promptText="Benutzername" />
+                <TextField fx:id="emailField" promptText="E-Mail-Adresse" />
+                <PasswordField fx:id="passwordField" promptText="Passwort" />
+                <PasswordField fx:id="confirmPasswordField" promptText="Passwort bestätigen" />
+
+                <Button fx:id="registerButton"
+                        text="Registrieren"
+                        prefWidth="200"
+                        onAction="#handleRegister" />
+
+                <Label fx:id="errorLabel" textFill="red" visible="false" wrapText="true" />
+            </VBox>
+        </center>
+    </BorderPane>
+    <!-- Lade-Overlay -->
+    <VBox fx:id="loadingOverlay"
+          alignment="CENTER"
+          style="-fx-background-color: rgba(255,255,255,0.8);"
+          StackPane.alignment="CENTER" visible="false">
+        <!--      <Label text="Laden..." style="-fx-font-size: 16;" />-->
+        <ProgressIndicator minWidth="50" minHeight="50" />
+    </VBox>
+</StackPane>

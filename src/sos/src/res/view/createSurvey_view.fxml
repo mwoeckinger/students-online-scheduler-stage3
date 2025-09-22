@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx/23.0.1"
+           prefWidth="1280.0" prefHeight="800.0">
+    <BorderPane >
+        <stylesheets>
+            <URL value="@../css/createsurvey.css" />
+        </stylesheets>
+        <center>
+            <VBox alignment="TOP_CENTER" spacing="10">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20" />
+                </padding>
+                <Label fx:id="viewTitle" text="Umfrage erstellen" >
+                    <font>
+                        <Font size="20"  />
+                    </font>
+                </Label>
+                <Label fx:id="idLabel">
+                    <font>
+                        <Font size="10"  />
+                    </font>
+                </Label>
+
+                <!-- Titel -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Titel:" minWidth="100" />
+                    <TextField fx:id="titleField" promptText="Titel eingeben..." prefWidth="800" />
+                </HBox>
+
+                <!-- Beschreibung -->
+                <HBox spacing="10">
+                    <Label text="Beschreibung:" minWidth="100" />
+                    <TextArea fx:id="descriptionArea" promptText="Beschreibung eingeben..." prefWidth="800" prefHeight="120" wrapText="true" />
+                </HBox>
+                <!-- Ort -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Ort:" minWidth="100" />
+                    <TextField fx:id="locationField" promptText="Ort eingeben..." prefWidth="800" />
+                </HBox>
+
+                <!-- Status -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Status:" minWidth="100" />
+                    <ChoiceBox fx:id="statusChoiceBox" prefWidth="200">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="offen" />
+                                <String fx:value="geschlossen" />
+                            </FXCollections>
+                        </items>
+                    </ChoiceBox>
+                </HBox>
+                <Separator orientation="horizontal" style="-fx-padding: 10;" />
+                <!-- Teilnehmer -->
+                <VBox spacing="5">
+                    <Label text="Teilnehmer:" />
+                    <HBox spacing="5">
+                        <TextField fx:id="participantEmailField" promptText="E-Mail eingeben..." HBox.hgrow="ALWAYS" />
+                        <Button fx:id="removeParticipantButton" text="-" onAction="#handleRemoveParticipant" />
+                        <Button fx:id="addParticipantButton" text="+" onAction="#handleAddParticipant"/>
+                    </HBox>
+                    <ListView fx:id="participantListView" prefHeight="100" prefWidth="800" />
+                    <HBox alignment="CENTER_RIGHT">
+                    </HBox>
+                </VBox>
+                <Separator orientation="horizontal" style="-fx-padding: 10;" />
+
+                <!-- Terminoptionen -->
+                <VBox spacing="5">
+                    <Label text="Terminoptionen:" />
+                    <HBox spacing="5" >
+                        <FlowPane alignment="CENTER" hgap="10" vgap="10">
+                            <DatePicker fx:id="datePicker" onAction="#handleCheckDate"/>
+                            <HBox>
+                                <TextField fx:id="startTimeField" promptText="HH:mm" prefWidth="80" />
+                                <Label text=" - " />
+                                <TextField fx:id="endTimeField" promptText="HH:mm" prefWidth="80" />
+                            </HBox>
+                        </FlowPane>
+                        <Separator orientation="vertical" />
+                        <FlowPane alignment="CENTER" hgap="10" vgap="10">
+
+                            <CheckBox fx:id="allDayCheckBox" text="Ganztags" onAction="#handleDateOnly"/>
+                            <Button fx:id="removeDateOptionButton" text="-" onAction="#handleRemoveDateOption" />
+                            <Button fx:id="addDateOptionButton" text="+" onAction="#handleAddDateOption" styleClass="add-date-button"/>
+                        </FlowPane>
+                        <!--                    <HBox HBox.hgrow="ALWAYS"></HBox>-->
+                    </HBox>
+                    <Separator orientation="horizontal" style="-fx-padding: 10;" />
+
+                    <ListView fx:id="dateOptionListView" prefHeight="120" prefWidth="800" />
+                    <HBox alignment="CENTER_RIGHT">
+
+                    </HBox>
+                </VBox>
+                <Separator orientation="horizontal" style="-fx-padding: 10;" />
+
+                <!-- Aktionen -->
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="backButton" text="Zurück" onAction="#handleBack"/>
+                    <Button fx:id="deleteSurveyButton" text="Umfrage Löschen" onAction="#handleDeleteSurvey" visible="false" managed="false"/>
+                    <Button fx:id="createSurveyButton" text="Umfrage erstellen" onAction="#handleCreateSurvey"/>
+                </HBox>
+            </VBox>
+        </center>
+    </BorderPane>
+    <!-- Lade-Overlay -->
+    <VBox fx:id="loadingOverlay"
+          alignment="CENTER"
+          style="-fx-background-color: rgba(255,255,255,0.8);"
+          StackPane.alignment="CENTER" visible="false">
+        <!--      <Label text="Laden..." style="-fx-font-size: 16;" />-->
+        <ProgressIndicator minWidth="50" minHeight="50" />
+    </VBox>
+</StackPane>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.ProgressIndicator?>
+
+<StackPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx/23.0.1">
+    <BorderPane fx:id="contentPane">
+        <!--            fx:controller="controller.OverviewController"-->
+        <stylesheets>
+            <URL value="@../css/overview.css" />
+        </stylesheets>
+        <!-- Sidebar -->
+        <left>
+            <VBox fx:id="overviewSidebar" prefWidth="180" spacing="10" style="-fx-background-color: #dfdfdf;">
+                <padding>
+                    <Insets bottom="20" left="15" right="15" top="20" />
+                </padding>
+
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="SOS" />
+
+                <ToggleButton fx:id="btnOpen" onAction="#showOpenSurveys" prefHeight="36.0" text="Offen">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="categoryGroup" />
+                    </toggleGroup></ToggleButton>
+                <ToggleButton fx:id="btnOwn" onAction="#showOwnSurveys" prefHeight="36.0" styleClass="toggle-button" text="Eigene" toggleGroup="$categoryGroup" />
+                <ToggleButton fx:id="btnFinished" onAction="#showFinishedSurveys" prefHeight="36.0" text="Abgeschlossen" toggleGroup="$categoryGroup" />
+                <ToggleButton fx:id="btnAll" onAction="#showAllSurveys" prefHeight="36.0" text="Alle" toggleGroup="$categoryGroup" />
+
+                <Separator />
+
+                <Button fx:id="btnErstellen" maxWidth="Infinity" onAction="#handleCreateSurvey" text="➕ Erstellen" />
+
+                <Separator />
+
+                <Label text="ID eingeben..." />
+                <TextField fx:id="surveyIdField" promptText="z. B. S123" />
+                <Button maxWidth="Infinity" onAction="#handleJoinSurvey" text="Teilnehmen" />
+            </VBox>
+        </left>
+
+        <!-- Hauptinhalt -->
+
+        <center>
+            <StackPane fx:id="surveyContentPane" styleClass="survey-content-pane" alignment="TOP_LEFT" >
+                <!-- Platzhalter für den Inhalt -->
+                <VBox fx:id="surveyContent" styleClass="survey-content" maxWidth="Infinity" minWidth="380" VBox.vgrow="ALWAYS"  >
+                    <!-- Fixierter Header -->
+<!--                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sort-header">-->
+<!--                        &lt;!&ndash;                    <MenuButton text="Filtern nach" styleClass="filter-button">&ndash;&gt;-->
+<!--                        &lt;!&ndash;                        <items>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <MenuItem text="Titel" onAction="#sortByTitle"/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <MenuItem text="Aktuelle Präferenz" onAction="#sortByPreference"/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <MenuItem text="Enddatum" onAction="#sortByEndDate"/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <MenuItem text="Abstimmungsrate" onAction="#sortByParticipation"/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                        </items>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                    </MenuButton>&ndash;&gt;-->
+<!--                    </HBox>-->
+                    <!-- Spaltenüberschriften -->
+                    <HBox
+                            spacing="10"
+                            alignment="CENTER_LEFT"
+                            prefHeight="20"
+                            maxWidth="Infinity"
+                            styleClass="survey-header">
+                        <Label
+                                text="Titel"
+                                underline="true"
+                                style="-fx-font-weight: bold;" minWidth="150"/>
+
+                        <!-- Spacer für dynamische Breite -->
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <!-- Optionales Info-Block -->
+                        <HBox fx:id="infoBox" spacing="10" alignment="CENTER">
+                            <Label text="Teilnahme" minWidth="100"/>
+                            <Label text="Endet am" minWidth="100"/>
+                        </HBox>
+
+                        <Label text="Voraussichtlich am" minWidth="100"/>
+                        <!-- Bearbeiten-Button -->
+                        <HBox minWidth="50" maxWidth="50"/>
+                    </HBox>
+                    <!-- Scrollbare Liste -->
+                    <ScrollPane  styleClass="survey-list-pane" fitToWidth="true">
+
+                        <VBox fx:id="surveyList" styleClass="survey-list-container" VBox.vgrow="ALWAYS">
+                            <!--                        <padding>-->
+                            <!--                            <Insets bottom="10" left="10" right="10" top="10" />-->
+                            <!--                        </padding>-->
+                        </VBox>
+
+                    </ScrollPane>
+                </VBox>
+            </StackPane>
+
+        </center>
+        <top>
+            <ToolBar minHeight="50.0" prefHeight="50.0" BorderPane.alignment="CENTER">
+                <ToggleButton fx:id="btnMenu" text="☰" onAction="#toggleSidebar" style="-fx-font-size: 20;"/>
+                <HBox fx:id="spacer" HBox.hgrow="ALWAYS"/>
+
+                <!-- Benutzerbereich: Icon mit Kontextmenü + Klartextname -->
+                <HBox alignment="CENTER" spacing="8">
+                    <Label fx:id="usernameLabel" style="-fx-font-size: 12;"/>
+
+                    <!-- Symbol mit Kontextmenü -->
+                    <MenuButton text="👤" style="-fx-font-size: 15;" >
+
+                        <items>
+                            <MenuItem fx:id="logoutMenuItem" text="Logout" onAction="#handleLogout"/>
+                        </items>
+
+                    </MenuButton>
+                </HBox>
+            </ToolBar>
+        </top>
+        <bottom>
+            <HBox alignment="CENTER" spacing="10" style="-fx-padding: 10;">
+                <Label fx:id="errorLabel" textFill="red" visible="false" />
+            </HBox>
+        </bottom>
+    </BorderPane>
+    <!-- Lade-Overlay -->
+    <VBox fx:id="loadingOverlay"
+          alignment="CENTER"
+          style="-fx-background-color: rgba(255,255,255,0.8);"
+          StackPane.alignment="CENTER" visible="false">
+        <Label text="Lade Umfragen..." style="-fx-font-size: 16;" />
+        <ProgressIndicator minWidth="50" minHeight="50" />
+    </VBox>
+</StackPane>
